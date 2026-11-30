@@ -205,7 +205,7 @@
     const actions = document.createElement('div');
     actions.className = 'ee-product-actions';
     actions.innerHTML = `
-      <button type="button" class="ee-add-cart"><i class="fa-solid fa-cart-plus"></i><span>Add to cart</span></button>
+      <button type="button" class="ee-add-cart"><i class="fa-solid fa-cart-plus"></i><span>اضف الي عربه التسوق</span></button>
       <button type="button" class="ee-favorite" aria-label="Add to wishlist" title="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
       <button type="button" class="ee-edit-product" title="Edit product"><i class="fa-solid fa-pen"></i></button>`;
     info.appendChild(actions);
