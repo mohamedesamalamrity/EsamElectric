@@ -46,7 +46,7 @@
     return {
       id, card,
       get name() { return safeText(card.querySelector('.product-name')?.textContent) || `Product ${index + 1}`; },
-      get price() { return safeText(card.querySelector('.product-price strong')?.textContent) || 'Ask for price'; },
+      get price() { return safeText(card.querySelector('.product-price strong')?.textContent) || 'تواصل معنا'; },
       get description() { return safeText(card.querySelector('.product-notes p')?.textContent) || 'Contact us for product details.'; },
       get image() { return card.querySelector('.product-image')?.getAttribute('src') || card.querySelector('.product-image')?.src || ''; },
       get category() { return card.dataset.category || 'General'; }
@@ -123,7 +123,7 @@
     try {
       await copyTextToClipboard(number);
       const originalContent = button.innerHTML;
-      button.innerHTML = '<i class="fa-solid fa-check"></i> تم النسخ';
+      button.innerHTML = '<i class="fa-solid fa-check"></i>';
       button.classList.add('is-copied');
       notify('تم نسخ الرقم بنجاح: ' + number);
       window.setTimeout(() => {
@@ -143,10 +143,10 @@
     const toolbar = document.createElement('section');
     toolbar.className = 'ee-catalog-tools container';
     toolbar.innerHTML = `
-      <div class="ee-tools-heading"><div><span class="ee-kicker">FIND YOUR RIGHT FIT</span><h2>Explore our collection</h2><p>Search, organize and save products with ease.</p></div><span class="ee-results-count" aria-live="polite"></span></div>
+      <div class="ee-tools-heading"><div><span class="ee-kicker">ابحث عن الأنسب لك</span><h2>تصفح مجموعتنا</h2><p>ابحث ورتّب واحفظ المنتجات بسهولة.</p></div><span class="ee-results-count" aria-live="polite"></span></div>
       <div class="ee-tools-row">
-        <label class="ee-search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="search" class="ee-search" placeholder="Search products..." aria-label="Search products"><kbd>⌕</kbd></label>
-        <label class="ee-sort-box"><span>Sort by</span><select class="ee-sort" aria-label="Sort products"><option value="featured">Featured</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option></select></label>
+        <label class="ee-search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="search" class="ee-search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"></label>
+        <label class="ee-sort-box" title="ترتيب"><i class="fa-solid fa-arrow-down-wide-short"></i><select class="ee-sort" aria-label="ترتيب المنتجات"><option value="featured">المميز</option><option value="name-asc">الاسم: أ إلى ي</option><option value="name-desc">الاسم: ي إلى أ</option></select></label>
         <button class="ee-view-toggle" type="button" aria-label="Toggle product layout" title="Toggle layout"><i class="fa-solid fa-list"></i></button>
       </div>
       <div class="ee-category-chips" aria-label="Product categories"></div>`;
@@ -161,7 +161,7 @@
       currentCategories.forEach(category => {
         const button = document.createElement('button');
         button.type = 'button'; button.className = 'ee-chip' + (category === activeCategory ? ' is-active' : '');
-        button.textContent = category;
+        button.textContent = category === 'All' ? 'الكل' : category === 'General' ? 'عام' : category;
         button.addEventListener('click', () => {
           activeCategory = category;
           chips.querySelectorAll('.ee-chip').forEach(chip => chip.classList.toggle('is-active', chip === button));
@@ -189,9 +189,9 @@
       if (sortMode === 'name-desc') visible.sort((a, b) => b.name.localeCompare(a.name));
       const visibleSet = new Set(visible.map(p => p.id));
       products.forEach(product => { product.card.closest('[class*="col-"]')?.classList.toggle('ee-hidden', !visibleSet.has(product.id)); });
-      toolbar.querySelector('.ee-results-count').textContent = `${visible.length} product${visible.length === 1 ? '' : 's'}`;
+      toolbar.querySelector('.ee-results-count').textContent = `${visible.length} منتج`;
       let empty = document.querySelector('.ee-empty-state');
-      if (!visible.length && !empty) { empty = document.createElement('div'); empty.className = 'ee-empty-state'; empty.innerHTML = '<i class="fa-solid fa-box-open"></i><h3>No products found</h3><p>Try another search or choose a different category.</p>'; grid.after(empty); }
+      if (!visible.length && !empty) { empty = document.createElement('div'); empty.className = 'ee-empty-state'; empty.innerHTML = '<i class="fa-solid fa-box-open"></i><h3>لا توجد منتجات</h3><p>جرّب كلمة بحث أخرى أو اختر تصنيفًا مختلفًا.</p>'; grid.after(empty); }
       if (visible.length && empty) empty.remove();
     }
     window.eeRefreshCatalog = () => { renderCategoryChips(); applyCatalog(); };
@@ -205,26 +205,43 @@
     const actions = document.createElement('div');
     actions.className = 'ee-product-actions';
     actions.innerHTML = `
-      <button type="button" class="ee-add-cart"><i class="fa-solid fa-cart-plus"></i><span>اضف الي عربه التسوق</span></button>
-      <button type="button" class="ee-favorite" aria-label="Add to wishlist" title="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
-      <button type="button" class="ee-edit-product" title="Edit product"><i class="fa-solid fa-pen"></i></button>`;
+      <div class="ee-action-icons">
+        <button type="button" class="ee-favorite" aria-label="أضف للمفضلة" title="أضف للمفضلة"><i class="fa-regular fa-heart"></i></button>
+        <a class="ee-ask-wa" target="_blank" rel="noopener noreferrer" aria-label="اسأل عن المنتج عبر واتساب" title="اسأل عبر واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+        <button type="button" class="ee-add-cart" aria-label="أضف إلى السلة" title="أضف إلى السلة"><i class="fa-solid fa-cart-plus"></i></button>
+        <button type="button" class="ee-edit-product" title="Edit product"><i class="fa-solid fa-pen"></i></button>
+      </div>`;
+    // Price sits on the same row as the icon buttons; product code moves onto the image.
+    const priceRow = product.card.querySelector('.product-price');
+    if (priceRow) actions.prepend(priceRow);
+    const code = product.card.querySelector('.product-code');
+    const imageWrap = product.card.querySelector('.product-image-wrap');
+    if (code && imageWrap) imageWrap.appendChild(code);
     info.appendChild(actions);
+    const askLink = actions.querySelector('.ee-ask-wa');
+    const askNumber = safeText((window.ESAM_STORE_CONFIG || {}).whatsappNumber).replace(/\D/g, '');
+    if (askNumber) {
+      const codeText = code ? ` (${safeText(code.textContent)})` : '';
+      askLink.href = `https://wa.me/${askNumber}?text=${encodeURIComponent(`مرحبًا، أريد الاستفسار عن: ${product.name}${codeText}`)}`;
+    } else {
+      askLink.remove();
+    }
     actions.querySelector('.ee-add-cart').addEventListener('click', () => {
       cart[product.id] = (cart[product.id] || 0) + 1;
-      saveJSON(STORAGE.cart, cart); updateCounts(); notify(`${product.name} added to your cart`);
+      saveJSON(STORAGE.cart, cart); updateCounts(); notify(`تمت إضافة ${product.name} إلى السلة`);
     });
     const favoriteButton = actions.querySelector('.ee-favorite');
     const updateFavorite = () => {
       const active = favorites.includes(product.id);
       favoriteButton.classList.toggle('is-favorite', active);
       favoriteButton.innerHTML = `<i class="${active ? 'fa-solid' : 'fa-regular'} fa-heart"></i>`;
-      favoriteButton.setAttribute('aria-label', active ? 'Remove from wishlist' : 'Add to wishlist');
+      favoriteButton.setAttribute('aria-label', active ? 'إزالة من المفضلة' : 'أضف للمفضلة');
     };
     updateFavorite();
     favoriteButton.addEventListener('click', () => {
       favorites = favorites.includes(product.id) ? favorites.filter(id => id !== product.id) : [...favorites, product.id];
       saveJSON(STORAGE.favorites, favorites); updateFavorite(); updateCounts();
-      notify(favorites.includes(product.id) ? 'Saved to your wishlist' : 'Removed from wishlist');
+      notify(favorites.includes(product.id) ? 'تم الحفظ في المفضلة' : 'تمت الإزالة من المفضلة');
     });
     actions.querySelector('.ee-edit-product').addEventListener('click', () => editProduct(product));
     product.card.querySelector('.product-image')?.addEventListener('click', () => openPreview(product));
@@ -241,19 +258,19 @@
   if (header) {
     const controls = document.createElement('div');
     controls.className = 'ee-header-actions';
-    controls.innerHTML = `<button class="ee-header-btn ee-wishlist-open" type="button" aria-label="Wishlist" title="Wishlist"><i class="fa-regular fa-heart"></i><span class="ee-wishlist-count">0</span></button><button class="ee-header-btn ee-cart-open" type="button" aria-label="Shopping cart" title="Shopping cart"><i class="fa-solid fa-bag-shopping"></i><span class="ee-cart-count">0</span></button><button class="ee-header-btn ee-theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme"><i class="fa-solid fa-moon"></i></button></div>`;
+    controls.innerHTML = `<button class="ee-header-btn ee-wishlist-open" type="button" aria-label="المفضلة" title="المفضلة"><i class="fa-regular fa-heart"></i><span class="ee-wishlist-count">0</span></button><button class="ee-header-btn ee-cart-open" type="button" aria-label="سلة التسوق" title="سلة التسوق"><i class="fa-solid fa-bag-shopping"></i><span class="ee-cart-count">0</span></button><button class="ee-header-btn ee-theme-toggle" type="button" aria-label="تبديل الوضع الليلي" title="الوضع الليلي"><i class="fa-solid fa-moon"></i></button></div>`;
     header.appendChild(controls);
   }
 
   const drawer = document.createElement('aside');
   drawer.className = 'ee-drawer';
   drawer.setAttribute('aria-label', 'Shopping cart');
-  drawer.innerHTML = `<div class="ee-drawer-backdrop"></div><div class="ee-drawer-panel"><div class="ee-drawer-head"><div><span class="ee-kicker">YOUR SELECTION</span><h2 class="ee-drawer-title">Your cart</h2></div><button class="ee-drawer-close" type="button" aria-label="Close panel">&times;</button></div><div class="ee-drawer-items"></div><div class="ee-drawer-footer"><div class="ee-drawer-total"><span>Total items</span><strong class="ee-drawer-count">0</strong></div><button class="ee-copy-order" type="button"><i class="fa-regular fa-copy"></i> Copy order summary</button><button class="ee-whatsapp-order" type="button"><i class="fa-brands fa-whatsapp"></i>ارسال الطلب عبر الواتساب</button><button class="ee-clear-cart" type="button">مسح السله</button><p>Prices and availability are confirmed by the store.</p></div></div>`;
+  drawer.innerHTML = `<div class="ee-drawer-backdrop"></div><div class="ee-drawer-panel"><div class="ee-drawer-head"><div><span class="ee-kicker">اختياراتك</span><h2 class="ee-drawer-title">سلة التسوق</h2></div><button class="ee-drawer-close" type="button" aria-label="Close panel">&times;</button></div><div class="ee-drawer-items"></div><div class="ee-drawer-footer"><div class="ee-drawer-total"><span>عدد القطع</span><strong class="ee-drawer-count">0</strong></div><button class="ee-copy-order" type="button"><i class="fa-regular fa-copy"></i> نسخ ملخص الطلب</button><button class="ee-whatsapp-order" type="button"><i class="fa-brands fa-whatsapp"></i>ارسال الطلب عبر الواتساب</button><button class="ee-clear-cart" type="button">مسح السله</button><p>يتم تأكيد الأسعار والتوفر من المتجر.</p></div></div>`;
   document.body.appendChild(drawer);
 
   const favoritesPanel = document.createElement('aside');
   favoritesPanel.className = 'ee-drawer ee-wishlist-drawer';
-  favoritesPanel.innerHTML = `<div class="ee-drawer-backdrop"></div><div class="ee-drawer-panel"><div class="ee-drawer-head"><div><span class="ee-kicker">SAVED FOR LATER</span><h2 class="ee-drawer-title">Your wishlist</h2></div><button class="ee-drawer-close" type="button" aria-label="Close panel">&times;</button></div><div class="ee-drawer-items"></div></div>`;
+  favoritesPanel.innerHTML = `<div class="ee-drawer-backdrop"></div><div class="ee-drawer-panel"><div class="ee-drawer-head"><div><span class="ee-kicker">محفوظ لوقت لاحق</span><h2 class="ee-drawer-title">المفضلة</h2></div><button class="ee-drawer-close" type="button" aria-label="Close panel">&times;</button></div><div class="ee-drawer-items"></div></div>`;
   document.body.appendChild(favoritesPanel);
 
   /* FUNCTION updateCounts: دالة مسؤولة عن الجزء الموضح باسمها؛ راجع محتواها قبل تعديل السلوك. */
@@ -269,7 +286,7 @@
     const target = drawer.querySelector('.ee-drawer-items');
     const entries = products.filter(p => cart[p.id]);
     target.innerHTML = '';
-    if (!entries.length) { target.innerHTML = '<div class="ee-drawer-empty"><i class="fa-solid fa-bag-shopping"></i><h3>Your cart is empty</h3><p>Explore the collection and add products you like.</p></div>'; }
+    if (!entries.length) { target.innerHTML = '<div class="ee-drawer-empty"><i class="fa-solid fa-bag-shopping"></i><h3>السلة فارغة</h3><p>تصفح المنتجات وأضف ما يعجبك.</p></div>'; }
     entries.forEach(p => {
       const row = document.createElement('div'); row.className = 'ee-cart-item';
       const img = document.createElement('img'); img.src = p.image; img.alt = p.name;
@@ -289,14 +306,14 @@
   function renderWishlist() {
     const target = favoritesPanel.querySelector('.ee-drawer-items');
     const entries = products.filter(p => favorites.includes(p.id)); target.innerHTML = '';
-    if (!entries.length) { target.innerHTML = '<div class="ee-drawer-empty"><i class="fa-regular fa-heart"></i><h3>No saved products yet</h3><p>Tap the heart on a product to save it here.</p></div>'; }
+    if (!entries.length) { target.innerHTML = '<div class="ee-drawer-empty"><i class="fa-regular fa-heart"></i><h3>لا توجد منتجات محفوظة</h3><p>اضغط على القلب في أي منتج لحفظه هنا.</p></div>'; }
     entries.forEach(p => {
       const row = document.createElement('div'); row.className = 'ee-cart-item';
       const img = document.createElement('img'); img.src = p.image; img.alt = p.name;
       const details = document.createElement('div'); details.className = 'ee-cart-details';
       const name = document.createElement('strong'); name.textContent = p.name;
-      const add = document.createElement('button'); add.className = 'ee-mini-action'; add.textContent = 'Add to cart';
-      add.addEventListener('click', () => { cart[p.id] = (cart[p.id] || 0) + 1; saveJSON(STORAGE.cart, cart); updateCounts(); notify('Added to cart'); });
+      const add = document.createElement('button'); add.className = 'ee-mini-action'; add.textContent = 'أضف إلى السلة';
+      add.addEventListener('click', () => { cart[p.id] = (cart[p.id] || 0) + 1; saveJSON(STORAGE.cart, cart); updateCounts(); notify('تمت الإضافة للسلة'); });
       details.append(name, add); row.append(img, details); target.appendChild(row);
     });
   }
@@ -313,7 +330,7 @@
   drawer.querySelector('.ee-whatsapp-order').addEventListener('click', () => {
     const number = safeText(window.ESAM_STORE_CONFIG?.whatsappNumber).replace(/\D/g, '');
     const lines = products.filter(p => cart[p.id]).map(p => `${p.name} × ${cart[p.id]} — ${p.price}`);
-    if (!lines.length) return notify('Your cart is empty');
+    if (!lines.length) return notify('السلة فارغة');
     if (!number) return notify('Add your WhatsApp number in js/store-config.js first');
     const message = `مرحباً Esam Electric 👋
 
@@ -328,13 +345,13 @@ ${products.filter(p => cart[p.id]).map(p => `اسم المنتج = ${p.name}
 
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
   });
-  drawer.querySelector('.ee-clear-cart').addEventListener('click', () => { cart = {}; saveJSON(STORAGE.cart, cart); updateCounts(); notify('Cart cleared'); });
+  drawer.querySelector('.ee-clear-cart').addEventListener('click', () => { cart = {}; saveJSON(STORAGE.cart, cart); updateCounts(); notify('تم مسح السلة'); });
   drawer.querySelector('.ee-copy-order').addEventListener('click', async () => {
     const lines = products.filter(p => cart[p.id]).map(p => `${p.name} × ${cart[p.id]} — ${p.price}`);
-    if (!lines.length) return notify('Your cart is empty');
-    const summary = `Esam Electric order request\n${lines.join('\n')}\n\nPlease confirm availability and final prices.`;
-    try { await navigator.clipboard.writeText(summary); notify('Order summary copied. You can send it to the store.'); }
-    catch (_) { window.prompt('Copy your order summary:', summary); }
+    if (!lines.length) return notify('السلة فارغة');
+    const summary = `طلب شراء من Esam Electric\n${lines.join('\n')}\n\nبرجاء تأكيد التوفر والأسعار النهائية.`;
+    try { await navigator.clipboard.writeText(summary); notify('تم نسخ ملخص الطلب، يمكنك إرساله للمتجر.'); }
+    catch (_) { window.prompt('انسخ ملخص طلبك:', summary); }
   });
 
   // Accessible image / product details preview with reliable local-file download.
@@ -360,7 +377,7 @@ ${products.filter(p => cart[p.id]).map(p => `اسم المنتج = ${p.name}
   modal.querySelector('.ee-preview-backdrop').addEventListener('click', closePreview);
   modal.querySelector('.ee-preview-cart').addEventListener('click', () => {
     if (!selectedProduct) return;
-    cart[selectedProduct.id] = (cart[selectedProduct.id] || 0) + 1; saveJSON(STORAGE.cart, cart); updateCounts(); notify('Added to cart');
+    cart[selectedProduct.id] = (cart[selectedProduct.id] || 0) + 1; saveJSON(STORAGE.cart, cart); updateCounts(); notify('تمت الإضافة للسلة');
   });
   modal.querySelector('.ee-preview-download').addEventListener('click', () => {
     if (!selectedProduct) return;
@@ -369,7 +386,7 @@ ${products.filter(p => cart[p.id]).map(p => `اسم المنتج = ${p.name}
     anchor.download = fileNameFrom(selectedProduct.image);
     anchor.target = '_blank'; anchor.rel = 'noopener';
     document.body.appendChild(anchor); anchor.click(); anchor.remove();
-    notify('Image download requested');
+    notify('جاري تحميل الصورة');
   });
 
   // Simple local catalog editor. Changes are stored in this browser only.
@@ -382,7 +399,7 @@ ${products.filter(p => cart[p.id]).map(p => `اسم المنتج = ${p.name}
     const category = prompt('Category (e.g. Lighting, Tools, Smart Home):', product.category); if (category === null) return;
     const imagePath = prompt('Image path (e.g. img/new-product.jpg). Leave unchanged to keep current image:', product.image); if (imagePath === null) return;
     const record = readJSON(STORAGE.catalog, {});
-    record[product.id] = { name: safeText(name) || product.name, price: safeText(price) || 'Ask for price', description: safeText(description), category: safeText(category) || 'General', image: safeText(imagePath) || product.image };
+    record[product.id] = { name: safeText(name) || product.name, price: safeText(price) || 'تواصل معنا', description: safeText(description), category: safeText(category) || 'General', image: safeText(imagePath) || product.image };
     saveJSON(STORAGE.catalog, record);
     product.card.querySelector('.product-name').textContent = record[product.id].name;
     product.card.querySelector('.product-price strong').textContent = record[product.id].price;
@@ -424,7 +441,7 @@ ${products.filter(p => cart[p.id]).map(p => `اسم المنتج = ${p.name}
     document.body.classList.toggle('ee-dark-theme');
     localStorage.setItem(STORAGE.theme, document.body.classList.contains('ee-dark-theme') ? 'dark' : 'light');
   });
-  const backTop = document.createElement('button'); backTop.className = 'ee-back-top'; backTop.type = 'button'; backTop.innerHTML = '<i class="fa-solid fa-arrow-up"></i>'; backTop.setAttribute('aria-label', 'Back to top'); document.body.appendChild(backTop);
+  const backTop = document.createElement('button'); backTop.className = 'ee-back-top'; backTop.type = 'button'; backTop.innerHTML = '<i class="fa-solid fa-arrow-up"></i>'; backTop.setAttribute('aria-label', 'العودة للأعلى'); document.body.appendChild(backTop);
   backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   window.addEventListener('scroll', () => backTop.classList.toggle('is-visible', window.scrollY > 450), { passive: true });
   document.addEventListener('keydown', event => {
@@ -439,7 +456,7 @@ ${products.filter(p => cart[p.id]).map(p => `اسم المنتج = ${p.name}
     const configKey = link.dataset.teamWhatsapp;
     const teamNumber = safeText(config[configKey]).replace(/\D/g, '');
     if (teamNumber) {
-      const message = `Hello, I contacted you through the Esam Electric website.`;
+      const message = `مرحبًا، أتواصل معك من خلال موقع Esam Electric.`;
       link.href = `https://wa.me/${teamNumber}?text=${encodeURIComponent(message)}`;
     } else {
       link.addEventListener('click', event => {

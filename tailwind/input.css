@@ -1,0 +1,315 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   ESAM ELECTRIC — Tailwind design system
+   المصدر: esam-tw/input.css  →  الناتج: css/tailwind.css
+   لإعادة البناء:  npx tailwindcss -i input.css -o ../css/tailwind.css --minify
+   ===================================================================== */
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { @apply bg-paper font-sans text-ink antialiased dark:bg-navy-950 dark:text-slate-200; }
+  ::selection { @apply bg-brass-light text-navy; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-brass-light; }
+  [hidden], .d-none { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  /* ---------- Buttons ---------- */
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-brass to-brass-light px-6 py-3
+           font-bold text-navy shadow-glow transition duration-200 hover:-translate-y-0.5 hover:brightness-105;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 font-bold text-white
+           transition hover:border-brass-light hover:text-brass-light;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 font-bold text-white transition
+           hover:bg-brass hover:text-navy dark:bg-white dark:text-navy;
+  }
+  .icon-btn {
+    @apply inline-grid h-11 w-11 shrink-0 place-items-center rounded-full border border-sand bg-white text-ink transition
+           hover:-translate-y-0.5 hover:border-navy hover:bg-navy hover:text-brass-light
+           dark:border-navy-700 dark:bg-navy-800 dark:text-slate-200;
+  }
+  .icon-btn.wa { @apply border-wa bg-wa text-white hover:border-wa-dark hover:bg-wa-dark hover:text-white; }
+
+  /* ---------- Section heading ---------- */
+  .kicker { @apply inline-flex items-center gap-2 text-sm font-extrabold text-brass; }
+  .kicker::before { content: ''; @apply h-0.5 w-6 rounded bg-current opacity-60; }
+  .section-title { @apply mt-2 text-3xl font-extrabold leading-snug text-ink md:text-4xl dark:text-white; }
+  .section-sub { @apply mt-3 text-slate-500 dark:text-slate-400; }
+
+  /* ---------- Header ---------- */
+  .site-header { @apply sticky top-0 z-[1030] border-b border-white/10 bg-navy/95 backdrop-blur-xl transition-all; }
+  .site-header.is-scrolled { @apply bg-navy-950/95 shadow-lift; }
+  .nav-link { @apply relative rounded-full px-4 py-2 text-[15px] font-semibold text-slate-300 transition hover:bg-white/5 hover:text-brass-light; }
+  .nav-link.active { @apply bg-white/10 text-brass-light; }
+  .ee-header-actions { @apply flex items-center gap-2; }
+  .ee-header-btn {
+    @apply relative grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white transition
+           hover:bg-brass hover:text-navy;
+  }
+  .ee-header-btn span {
+    @apply absolute -end-1 -top-1 grid h-[19px] min-w-[19px] place-items-center rounded-full bg-brass-light px-1 font-en text-[11px] font-bold text-navy;
+  }
+  .mobile-menu { @apply grid grid-rows-[0fr] transition-all duration-300 lg:hidden; }
+  .mobile-menu.is-open { @apply grid-rows-[1fr]; }
+
+  /* ---------- Product cards (rendered by js/catalog.js) ---------- */
+  .product-card {
+    @apply relative flex h-full flex-col overflow-hidden rounded-3xl border border-sand bg-white shadow-soft transition duration-300
+           hover:-translate-y-1.5 hover:shadow-lift dark:border-navy-700 dark:bg-navy-800;
+  }
+  .product-image-wrap {
+    @apply relative grid h-64 place-items-center overflow-hidden bg-gradient-to-b from-white to-champagne p-4
+           dark:from-navy-800 dark:to-navy-700;
+  }
+  .product-image { @apply h-full w-full cursor-zoom-in object-contain transition duration-500; }
+  .product-card:hover .product-image { transform: scale(1.05); }
+  .product-code {
+    @apply absolute start-3 top-3 z-[1] rounded-full bg-navy/85 px-2.5 py-0.5 font-en text-[11px] font-bold tracking-wider text-brass-light;
+  }
+  .product-badge {
+    @apply absolute end-3 top-3 z-[1] rounded-full bg-gradient-to-l from-brass to-brass-light px-3 py-1 text-xs font-extrabold text-navy shadow-glow;
+  }
+  .product-info { @apply flex flex-1 flex-col p-5; }
+  .product-name { @apply mb-2 text-base font-extrabold leading-relaxed text-ink dark:text-white; }
+  .product-name a { @apply transition hover:text-brass; }
+  .product-notes { @apply flex-1; }
+  .product-notes h3 { display: none; }
+  .product-notes p { @apply m-0 text-sm leading-7 text-slate-500 dark:text-slate-400; }
+  .ee-product-actions { @apply mt-4 flex items-center justify-between gap-2 border-t border-sand pt-4 dark:border-navy-700; }
+  .product-price { @apply m-0 flex items-center gap-1.5; }
+  .product-price > span { display: none; }
+  .product-price::before { content: '\f02b'; font: var(--fa-font-solid); @apply text-sm text-brass; }
+  .product-price strong { @apply whitespace-nowrap text-sm font-extrabold text-brass-dark dark:text-brass-light; }
+  .ee-action-icons { @apply flex gap-1.5; }
+  .ee-action-icons > * {
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-full border border-sand bg-white text-sm text-ink transition
+           hover:-translate-y-0.5 dark:border-navy-700 dark:bg-navy-800 dark:text-slate-200;
+  }
+  .ee-action-icons .ee-add-cart { @apply border-navy bg-navy text-brass-light hover:border-brass hover:bg-brass hover:text-navy dark:border-brass dark:bg-brass dark:text-navy; }
+  .ee-action-icons .ee-ask-wa { @apply text-wa-dark hover:border-wa hover:bg-wa hover:text-white; }
+  .ee-action-icons .ee-favorite:hover, .ee-action-icons .ee-favorite.is-favorite { @apply border-rose-200 bg-rose-50 text-rose-500; }
+  .ee-edit-product { display: none !important; }
+  body.ee-admin-mode .ee-edit-product { display: grid !important; }
+  .ee-hidden { display: none !important; }
+
+  /* list view */
+  .ee-list-view { grid-template-columns: 1fr !important; }
+  .ee-list-view .product-card { @apply grid grid-cols-[140px_1fr] sm:grid-cols-[240px_1fr]; }
+  .ee-list-view .product-image-wrap { @apply h-full min-h-[170px]; }
+
+  /* ---------- Catalog toolbar (script.js) ---------- */
+  .ee-catalog-tools { @apply mb-6; }
+  .ee-tools-heading { @apply mb-4 flex items-end justify-between gap-4; }
+  .ee-tools-heading h2 { @apply text-2xl font-extrabold text-ink dark:text-white; }
+  .ee-tools-heading p { @apply m-0 text-slate-500; }
+  .ee-kicker { @apply text-xs font-extrabold text-brass; }
+  .ee-results-count { @apply whitespace-nowrap rounded-full bg-champagne px-3 py-1 text-sm font-bold text-brass-dark; }
+  .ee-tools-row { @apply flex flex-wrap items-center gap-3; }
+  .ee-search-box {
+    @apply flex h-12 min-w-0 flex-1 basis-full items-center gap-3 rounded-2xl border border-sand bg-white px-4 text-brass
+           focus-within:border-brass sm:basis-auto dark:border-navy-700 dark:bg-navy-800;
+  }
+  .ee-search-box input { @apply w-full border-0 bg-transparent text-ink outline-none placeholder:text-slate-400 dark:text-white; }
+  .ee-sort-box { @apply flex h-12 flex-1 items-center gap-2 rounded-2xl border border-sand bg-white px-3 text-brass sm:flex-none dark:border-navy-700 dark:bg-navy-800; }
+  .ee-sort-box select { @apply border-0 bg-transparent font-semibold text-ink outline-none dark:text-white; }
+  .ee-view-toggle { @apply grid h-12 w-12 place-items-center rounded-2xl border border-sand bg-white text-navy dark:border-navy-700 dark:bg-navy-800 dark:text-white; }
+  .ee-category-chips { @apply mt-4 flex flex-wrap gap-2; }
+  .ee-chip { @apply rounded-full border border-sand bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-brass dark:border-navy-700 dark:bg-navy-800 dark:text-slate-300; }
+  .ee-chip.is-active { @apply border-navy bg-navy text-brass-light dark:border-brass dark:bg-brass dark:text-navy; }
+  .ee-empty-state { @apply py-14 text-center text-slate-500; }
+  .ee-empty-state i { @apply text-4xl text-brass; }
+  .ee-empty-state h3 { @apply mt-3 text-lg font-extrabold text-ink; }
+  .home-catalog .ee-catalog-tools { display: none; }
+
+  /* ---------- Drawers: cart / wishlist ---------- */
+  .ee-drawer { @apply pointer-events-none invisible fixed inset-0 z-[2500]; }
+  .ee-drawer.is-open { @apply pointer-events-auto visible; }
+  .ee-drawer-backdrop { @apply absolute inset-0 bg-navy-950/60 opacity-0 backdrop-blur-sm transition; }
+  .ee-drawer.is-open .ee-drawer-backdrop { @apply opacity-100; }
+  .ee-drawer-panel {
+    @apply absolute bottom-0 end-0 top-0 flex w-full max-w-md flex-col bg-white p-6 shadow-lift transition duration-300 dark:bg-navy-900;
+    transform: translateX(-105%);
+  }
+  .ee-drawer.is-open .ee-drawer-panel { transform: translateX(0); }
+  .ee-drawer-head { @apply flex items-center justify-between border-b border-sand pb-5 dark:border-navy-700; }
+  .ee-drawer-title { @apply mt-1 text-2xl font-extrabold text-ink dark:text-white; }
+  .ee-drawer-close, .ee-preview-close { @apply grid h-11 w-11 place-items-center rounded-full bg-paper text-2xl leading-none text-ink hover:bg-sand dark:bg-navy-800 dark:text-white; }
+  .ee-drawer-items { @apply flex-1 overflow-auto py-3; }
+  .ee-cart-item { @apply flex gap-4 border-b border-sand py-4 dark:border-navy-700; }
+  .ee-cart-item img { @apply h-20 w-20 rounded-2xl bg-paper object-contain; }
+  .ee-cart-details { @apply flex min-w-0 flex-1 flex-col gap-1.5; }
+  .ee-cart-details strong { @apply text-ink dark:text-white; }
+  .ee-cart-details > span { @apply text-sm text-slate-500; }
+  .ee-quantity { @apply mt-1 flex items-center gap-3; }
+  .ee-quantity button { @apply grid h-8 w-8 place-items-center rounded-lg border border-sand bg-white dark:border-navy-700 dark:bg-navy-800; }
+  .ee-mini-action { @apply self-start border-0 bg-transparent p-0 text-sm font-bold text-brass-dark; }
+  .ee-drawer-empty { @apply px-3 py-14 text-center text-slate-500; }
+  .ee-drawer-empty i { @apply text-4xl text-brass; }
+  .ee-drawer-empty h3 { @apply mt-4 text-lg font-extrabold text-ink dark:text-white; }
+  .ee-drawer-footer { @apply grid gap-2 border-t border-sand pt-4 dark:border-navy-700; }
+  .ee-drawer-footer.is-empty { display: none; }
+  .ee-drawer-total { @apply mb-2 flex justify-between font-bold; }
+  .ee-copy-order { @apply w-full rounded-2xl bg-brass p-3.5 font-extrabold text-navy hover:bg-brass-light; }
+  .ee-whatsapp-order { @apply flex w-full items-center justify-center gap-2 rounded-2xl bg-wa p-3.5 font-extrabold text-white hover:bg-wa-dark; }
+  .ee-clear-cart { @apply w-full rounded-2xl border border-sand bg-white p-2.5 text-slate-500 dark:border-navy-700 dark:bg-navy-800; }
+  .ee-drawer-footer p { @apply m-0 mt-2 text-center text-xs text-slate-400; }
+  body.ee-panel-open { overflow: hidden; }
+
+  /* ---------- Product preview modal ---------- */
+  .ee-preview-modal { @apply fixed inset-0 z-[2600] hidden items-center justify-center p-3 sm:p-6; }
+  .ee-preview-modal.is-open { @apply flex; }
+  .ee-preview-backdrop { @apply absolute inset-0 bg-navy-950/85 backdrop-blur; }
+  .ee-preview-dialog {
+    @apply relative z-[1] grid max-h-[calc(100dvh-24px)] w-full max-w-5xl overflow-auto rounded-4xl bg-white shadow-lift
+           md:grid-cols-[1.3fr_1fr] dark:bg-navy-900;
+  }
+  .ee-preview-close { @apply absolute end-3 top-3 z-[3] bg-navy text-white hover:bg-brass hover:text-navy; }
+  .ee-preview-image-wrap { @apply grid min-h-[300px] place-items-center bg-paper p-6 md:min-h-[460px] dark:bg-navy-800; }
+  .ee-preview-image { @apply max-h-[60vh] w-auto max-w-full object-contain md:max-h-[calc(100dvh-140px)]; }
+  .ee-preview-info { @apply flex flex-col justify-center p-6 md:p-8; }
+  .ee-preview-name { @apply my-2 text-2xl font-extrabold text-ink dark:text-white; }
+  .ee-preview-description { @apply leading-8 text-slate-500; }
+  .ee-preview-price { @apply mb-5 mt-2 font-extrabold text-brass-dark; }
+  .ee-preview-actions { @apply grid grid-cols-2 gap-2 md:grid-cols-1; }
+  .ee-preview-actions button { @apply rounded-2xl p-3.5 font-bold; }
+  .ee-preview-download { @apply bg-brass text-navy; }
+  .ee-preview-cart { @apply bg-navy text-white dark:bg-white dark:text-navy; }
+
+  /* ---------- Toast, back-to-top, admin ---------- */
+  .ee-toast {
+    @apply pointer-events-none fixed bottom-6 left-1/2 z-[3000] max-w-[calc(100vw-30px)] rounded-2xl bg-navy px-5 py-3 text-center text-sm
+           text-white opacity-0 shadow-lift transition;
+    transform: translate(-50%, 20px);
+  }
+  .ee-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+  .ee-back-top {
+    @apply pointer-events-none fixed bottom-24 right-5 z-[1200] grid h-11 w-11 place-items-center rounded-full bg-brass text-navy opacity-0 shadow-lift transition;
+    transform: translateY(10px);
+  }
+  .ee-back-top.is-visible { @apply pointer-events-auto opacity-100; transform: none; }
+  .ee-admin-tools { display: none; }
+  .ee-admin-tools.is-enabled, .ee-admin-tools.is-open { @apply fixed bottom-5 right-5 z-[1800] block; }
+  .ee-admin-toggle { @apply rounded-full bg-navy px-4 py-3 text-sm text-white shadow-lift; }
+  .ee-admin-menu { @apply absolute bottom-14 right-0 hidden w-64 gap-2 rounded-2xl border border-sand bg-white p-4 shadow-lift; }
+  .ee-admin-tools.is-open .ee-admin-menu { @apply grid; }
+  .ee-admin-menu button { @apply rounded-lg border border-sand bg-white p-2.5 text-start text-sm; }
+
+  /* ---------- Phone copy / call ---------- */
+  .copy-number, .call-number { @apply inline-grid h-9 w-9 place-items-center rounded-full text-sm transition; }
+  .copy-number { @apply border border-amber-200 bg-champagne text-brass-dark hover:bg-brass-light hover:text-navy; }
+  .copy-number.is-copied { @apply border-emerald-200 bg-emerald-50 text-emerald-700; }
+  .call-number { @apply bg-navy text-brass-light hover:bg-brass hover:text-navy; }
+
+  /* ---------- Product detail page ---------- */
+  .product-detail { @apply grid cursor-default md:grid-cols-[1.1fr_1fr]; }
+  .product-detail:hover { transform: none; }
+  .product-detail .product-image-wrap { @apply h-auto min-h-[320px] p-6 md:min-h-[520px] md:p-10; }
+  .product-detail .product-image { @apply max-h-[520px]; }
+  .product-detail .product-info { @apply justify-center p-6 md:p-10; }
+  .product-detail .product-name { @apply text-2xl md:text-4xl; }
+  .product-detail .product-notes { flex: none; }
+  .product-detail .product-notes p { @apply text-base leading-8; }
+  .product-detail .ee-product-actions { order: 1; }
+  .product-detail .detail-cta { order: 2; }
+  .product-detail .ee-ask-wa { display: none !important; }
+  .product-detail .ee-action-icons > * { @apply h-11 w-11 text-base; }
+  .product-detail .product-price strong { @apply text-xl; }
+  .zoom-hint { @apply pointer-events-none absolute bottom-4 start-4 grid h-10 w-10 place-items-center rounded-full bg-navy/80 text-white; }
+  .detail-category { @apply mb-4 inline-flex items-center gap-1.5 self-start rounded-full bg-champagne px-4 py-1.5 text-sm font-bold text-brass-dark; }
+  .detail-perks { @apply my-5 grid list-none gap-2.5 p-0; }
+  .detail-perks li { @apply flex items-center gap-3 font-semibold; }
+  .detail-perks i { @apply grid h-8 w-8 place-items-center rounded-xl bg-champagne text-brass; }
+  .detail-cta { @apply mt-5 flex gap-2; }
+  .detail-order { @apply flex flex-1 items-center justify-center gap-2 rounded-2xl bg-wa px-5 py-4 text-lg font-extrabold text-white hover:bg-wa-dark; }
+  .detail-cta .icon-btn { @apply h-14 w-14 rounded-2xl; }
+  .product-missing i { @apply text-5xl text-brass; }
+
+  /* ---------- Reviews ---------- */
+  .review-card { @apply m-0 flex h-full flex-col gap-4 rounded-3xl border border-sand bg-white p-6 shadow-soft dark:border-navy-700 dark:bg-navy-800; }
+  .review-stars { @apply flex gap-1 text-brass-light; }
+  .review-card blockquote { @apply m-0 flex-1 leading-8; }
+  .review-card figcaption { @apply flex items-center gap-3; }
+  .review-avatar { @apply grid h-10 w-10 place-items-center rounded-full bg-navy font-extrabold text-brass-light; }
+
+  /* ---------- Mobile bottom bar (theme.js) ---------- */
+  .mobile-bar {
+    @apply fixed inset-x-2.5 bottom-2.5 z-[1400] flex items-center justify-around rounded-3xl border border-brass/30 bg-navy/95 px-1.5 py-2
+           shadow-lift backdrop-blur-xl md:hidden;
+    padding-bottom: calc(.5rem + env(safe-area-inset-bottom));
+  }
+  .mobile-bar-item { @apply relative grid h-12 w-12 place-items-center rounded-2xl border-0 bg-transparent text-lg text-slate-300; }
+  .mobile-bar-item.is-active { @apply bg-white/10 text-brass-light; }
+  .mobile-bar-item.is-wa { @apply -mt-6 h-14 w-14 rounded-full bg-wa text-white shadow-[0_8px_20px_rgba(37,211,102,.45)]; }
+  .mobile-bar-item span { @apply absolute end-0.5 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-brass-light px-1 text-[11px] font-extrabold text-navy; }
+  @media (max-width: 767.98px) {
+    body.has-mobile-bar { padding-bottom: 88px; }
+    body.has-mobile-bar .float-wa { display: none; }
+    body.has-mobile-bar .ee-toast { bottom: 100px; }
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* ---------- Partners marquee ---------- */
+  .marquee-track { @apply flex w-max animate-marquee gap-6; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+
+  /* ---------- FAQ (details/summary) ---------- */
+  .faq-item { @apply rounded-2xl border border-sand bg-white transition open:border-brass open:shadow-soft dark:border-navy-700 dark:bg-navy-800; }
+  .faq-item summary { @apply flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-ink dark:text-white; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary i { @apply grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper text-brass transition dark:bg-navy-700; }
+  .faq-item[open] summary i { @apply rotate-45 bg-brass text-navy; }
+  .faq-item p { @apply m-0 px-5 pb-5 leading-8 text-slate-500 dark:text-slate-400; }
+}
+
+/* Phones: compact 2-column product cards */
+@media (max-width: 639.98px) {
+  .product-card:not(.product-detail) .product-image-wrap { height: 10.5rem; padding: .5rem; }
+  .product-card:not(.product-detail) .product-info { padding: .75rem; }
+  .product-card:not(.product-detail) .product-name { font-size: .875rem; margin-bottom: 0; }
+  .product-card:not(.product-detail) .product-notes { display: none; }
+  .product-card:not(.product-detail) .ee-product-actions { flex-wrap: wrap; margin-top: .6rem; padding-top: .6rem; gap: .5rem; }
+  .product-card:not(.product-detail) .product-price { width: 100%; }
+  .product-card:not(.product-detail) .ee-action-icons { width: 100%; justify-content: space-between; }
+  .product-card:not(.product-detail) .ee-action-icons > * { width: 2rem; height: 2rem; font-size: .8rem; }
+  .product-code { font-size: 10px; padding: 1px 7px; }
+}
+
+/* Dark mode: the toggle class sits on <body> itself, so style it directly */
+body.ee-dark-theme { background-color: #0A1322; color: #E2E8F0; }
+
+/* ---------- Hero background: light (ivory → champagne) / dark (deep navy) ---------- */
+.hero-bg {
+  background:
+    radial-gradient(55% 70% at 22% 45%, rgba(242, 183, 5, .20), transparent 65%),
+    radial-gradient(35% 45% at 95% 0%, rgba(212, 160, 23, .10), transparent 70%),
+    linear-gradient(180deg, #FFFDF8 0%, #FFF5DD 70%, #FAFAF7 100%);
+}
+.hero-dots {
+  background-image: radial-gradient(rgba(154, 116, 0, .22) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 78% 35%, #000 10%, transparent 75%);
+          mask-image: radial-gradient(ellipse 60% 70% at 78% 35%, #000 10%, transparent 75%);
+}
+.hero-halo { background: radial-gradient(circle, rgba(242, 183, 5, .35), transparent 65%); filter: blur(20px); }
+
+.ee-dark-theme .hero-bg {
+  background:
+    radial-gradient(50% 65% at 22% 45%, rgba(242, 183, 5, .13), transparent 65%),
+    radial-gradient(60% 60% at 100% 0%, rgba(31, 51, 80, .85), transparent 70%),
+    linear-gradient(180deg, #0F1B2D 0%, #0D182A 70%, #0A1322 100%);
+}
+.ee-dark-theme .hero-dots { background-image: radial-gradient(rgba(255, 255, 255, .10) 1px, transparent 1.2px); }
+.ee-dark-theme .hero-halo { background: radial-gradient(circle, rgba(242, 183, 5, .22), transparent 65%); }

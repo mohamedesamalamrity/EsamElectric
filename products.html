@@ -1,811 +1,128 @@
 <!DOCTYPE html>
-
-<html lang="en">
-
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta content="Browse the Esam Electric product collection. Search, sort, save and prepare an order enquiry."
-        name="description" />
-    <title>منتجاتنا | Esam Electric</title>
-    <link href="css/all.min.css" rel="stylesheet" />
-    <link href="css/bootstrap.css" rel="stylesheet" />
-    <link href="css/all.css" rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منتجاتنا | Esam Electric</title>
+  <meta name="description" content="تصفح مجموعة دلايات ونجف الليد من عصام إلكتريك: ذهبي، أسود، كريستال وبار ومطبخ." />
+  <meta name="theme-color" content="#0F1B2D" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F1B2D'/%3E%3Cpath d='M58 8 22 58h24l-6 34 38-52H54z' fill='%23F2B705'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="css/tailwind.css" rel="stylesheet" />
+  <link rel="canonical" href="https://mohamedesamalamrity.github.io/EsamElectric/products.html" />
+  <meta property="og:title" content="منتجاتنا | Esam Electric" />
+  <meta property="og:image" content="https://mohamedesamalamrity.github.io/EsamElectric/img2/3%20floor%20Gold.jpeg" />
 </head>
-
 <body class="products-page">
 
-    <nav class="navbar navbar-expand-lg">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[5000] focus:rounded-xl focus:bg-brass-light focus:px-4 focus:py-2 focus:font-bold focus:text-navy">تخطَّ إلى المحتوى</a>
 
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <i class="power fa-solid fa-bolt-lightning fa-2xl me-3"></i>
-                <span class="brand-name">Esam <span class="electric">Electric</span></span>
-            </a>
-            <!-- بداية الزر (btn main-btn rounded-pill px-4 --><a class="btn main-btn rounded-pill px-4"
-                href="index.html">Back to Home</a><!-- نهاية الزر (btn main-btn rounded-pill px-4 -->
+  <!-- TOP STRIP -->
+  <div class="hidden bg-navy-950 text-xs text-slate-400 md:block">
+    <div class="container flex h-9 items-center justify-between">
+      <p class="m-0 flex items-center gap-2"><i class="fa-solid fa-bolt text-brass-light"></i> استشارة مجانية لاختيار الإضاءة المناسبة لبيتك</p>
+      <div class="flex items-center gap-5">
+        <span class="flex items-center gap-1.5"><i class="fa-solid fa-phone text-brass-light"></i><a class="font-en hover:text-brass-light" data-team-tel="teamMember1WhatsApp" data-tel-text href="#"></a></span>
+        <a class="flex items-center gap-1.5 hover:text-brass-light" data-store-link="facebookUrl" href="#" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i> فيسبوك</a>
+      </div>
+    </div>
+  </div>
 
+  <!-- HEADER -->
+  <header class="site-header navbar">
+    <div class="container-fluid container flex h-[72px] items-center gap-3">
+      <a href="index.html" class="flex shrink-0 items-center gap-2.5" aria-label="Esam Electric — الرئيسية">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brass to-brass-light text-navy shadow-glow"><i class="fa-solid fa-bolt-lightning"></i></span>
+        <span class="leading-tight">
+          <span class="block font-en text-lg font-extrabold text-white">Esam <span class="text-brass-light">Electric</span></span>
+          <span class="block text-[11px] text-slate-400">عصام منير</span>
+        </span>
+      </a>
+      <nav class="mx-auto hidden items-center gap-1 lg:flex" aria-label="القائمة الرئيسية"><a class="nav-link" href="index.html">الرئيسية</a><a class="nav-link active" href="products.html">المنتجات</a><a class="nav-link" href="index.html#about">من نحن</a><a class="nav-link" href="electricians.html">الكهربائيين</a><a class="nav-link" href="index.html#faq">الأسئلة</a><a class="nav-link" href="index.html#contact">اتصل بنا</a></nav>
+      <a class="btn-gold hidden !px-5 !py-2.5 text-sm lg:inline-flex" href="products.html"><i class="fa-solid fa-bag-shopping"></i> تسوق الآن</a>
+      <button type="button" class="ms-auto grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white lg:hidden" data-menu-toggle aria-controls="mobileMenu" aria-expanded="false" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="overflow-hidden">
+        <nav class="container grid gap-1 pb-4" aria-label="القائمة"><a class="flex items-center justify-between rounded-2xl px-4 py-3 font-semibold text-slate-200 hover:bg-white/5 hover:text-brass-light" href="index.html">الرئيسية<i class="fa-solid fa-chevron-left text-xs opacity-50"></i></a><a class="flex items-center justify-between rounded-2xl px-4 py-3 font-semibold text-slate-200 hover:bg-white/5 hover:text-brass-light" href="products.html">المنتجات<i class="fa-solid fa-chevron-left text-xs opacity-50"></i></a><a class="flex items-center justify-between rounded-2xl px-4 py-3 font-semibold text-slate-200 hover:bg-white/5 hover:text-brass-light" href="index.html#about">من نحن<i class="fa-solid fa-chevron-left text-xs opacity-50"></i></a><a class="flex items-center justify-between rounded-2xl px-4 py-3 font-semibold text-slate-200 hover:bg-white/5 hover:text-brass-light" href="electricians.html">الكهربائيين<i class="fa-solid fa-chevron-left text-xs opacity-50"></i></a><a class="flex items-center justify-between rounded-2xl px-4 py-3 font-semibold text-slate-200 hover:bg-white/5 hover:text-brass-light" href="index.html#faq">الأسئلة<i class="fa-solid fa-chevron-left text-xs opacity-50"></i></a><a class="flex items-center justify-between rounded-2xl px-4 py-3 font-semibold text-slate-200 hover:bg-white/5 hover:text-brass-light" href="index.html#contact">اتصل بنا<i class="fa-solid fa-chevron-left text-xs opacity-50"></i></a>
+          <a class="btn-gold mt-2" href="products.html"><i class="fa-solid fa-bag-shopping"></i> تسوق الآن</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="relative isolate overflow-hidden bg-navy py-14 text-white md:py-20">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(242,183,5,.22),transparent_55%)]"></div>
+    <div class="container text-center">
+      <nav class="mb-4 flex items-center justify-center gap-2 text-sm text-slate-400" aria-label="مسار الصفحة"><a class="hover:text-brass-light" href="index.html"><i class="fa-solid fa-house"></i></a><i class="fa-solid fa-chevron-left text-[10px] opacity-50"></i><span class="text-white">المنتجات</span></nav>
+      <h1 class="text-4xl font-extrabold md:text-5xl">مجموعة <span class="text-brass-light">عصام إلكتريك</span></h1>
+      <p class="mx-auto mt-4 max-w-xl text-slate-300">دلايات ونجف ليد بريموت — ابحث، فلتر حسب التصنيف، واحفظ المفضلة واطلب عبر واتساب.</p>
+    </div>
+  </section>
+
+  <main id="main" class="container py-12 md:py-16">
+    <div class="row grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4" data-catalog="all"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 pt-16 text-slate-400">
+    <div class="container grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+      <div>
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brass to-brass-light text-navy"><i class="fa-solid fa-bolt-lightning"></i></span>
+          <span class="font-en text-xl font-extrabold text-white">Esam <span class="text-brass-light">Electric</span></span>
+        </a>
+        <p class="mt-4 max-w-xs leading-8">دلايات ونجف ليد، أدوات كهربائية وإضاءة موفرة للطاقة — نساعدك تختار القطعة المناسبة لبيتك.</p>
+        <div class="mt-5 flex gap-2">
+          <a class="grid h-10 w-10 place-items-center rounded-full bg-white/5 hover:bg-brass hover:text-navy" data-store-link="facebookUrl" href="#" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="grid h-10 w-10 place-items-center rounded-full bg-white/5 hover:bg-wa hover:text-white" data-team-whatsapp="teamMember1WhatsApp" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="واتساب" title="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+          <a class="grid h-10 w-10 place-items-center rounded-full bg-white/5 hover:bg-brass hover:text-navy" href="products.html" aria-label="المنتجات" title="المنتجات"><i class="fa-solid fa-store"></i></a>
         </div>
-
-    </nav>
-
-    <header class="products-header text-center">
-
-        <div class="container">
-            <p class="products-eyebrow">ESAM ELECTRIC COLLECTION</p>
-            <h1>منتجاتنا</h1>
-            <p class="text-black-50 mb-0">Explore our products and find the right choice for your home.</p>
-
-        </div>
-
-    </header>
-
-    <main class="container pb-5">
-
-        <div class="row g-4">
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 01" class="product-image" loading="lazy"
-                            src="img2/2 toq Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 01</h2>
-                        <p class="product-price"><span>Price:1500 ج.م</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه 2 طوق اطار دهبي 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 02" class="product-image" loading="lazy"
-                            src="img2/3 floor Black.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 02</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه ليد 3 دور اسود بريموت 3 اضاءه</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 03" class="product-image" loading="lazy"
-                            src="img2/3 floor Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 03</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه ليد 3 دور دهبي بريموت 3 اضاءه</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 04" class="product-image" loading="lazy"
-                            src="img2/3 floor mutadakhiluh Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 04</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه ليد 3 طوق متداخلين 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 05" class="product-image" loading="lazy"
-                            src="img2/Bar tall without lamp Black.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 05</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه بار مطبخ او اوضه نوم ل الكومودينو 3 اضاءه اسود</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 06" class="product-image" loading="lazy"
-                            src="img2/Bar Tall without lamp Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 06</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه بار مطبخ او اوضه نوم ل الكومودينو 3 اضاءه دهبي</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 07" class="product-image" loading="lazy"
-                            src="img2/Black triple helix.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 07</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه ثلاثيه حلزوني اسود 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 08" class="product-image" loading="lazy"
-                            src="img2/code 3255 Black.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 08</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه خاتم اسود بدلايه كرويه 3 اضاءه بريموت </p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 09" class="product-image" loading="lazy"
-                            src="img2/code 3256 Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 09</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه خاتم دهبي بدلايه كرويه 3 اضاءه بريموت </p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 10" class="product-image" loading="lazy"
-                            src="img2/code 3261 Black.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 10</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه اسود 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 11" class="product-image" loading="lazy"
-                            src="img2/code 3264 Black.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 11</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه اسود 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 12" class="product-image" loading="lazy"
-                            src="img2/code 3356 Black.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 12</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه اسود 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 13" class="product-image" loading="lazy"
-                            src="img2/code 3368 Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 13</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه دهبي  3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 14" class="product-image" loading="lazy"
-                            src="img2/code 3494 Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 14</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه دهبي  3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-             <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 15" class="product-image" loading="lazy"
-                            src="img2/code 3502 Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 15</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه اسود 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-            
-
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 16" class="product-image" loading="lazy"
-                            src="img2/Code 3509 Black.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 16</h2>
-                        <p class="product-price"><span>Price: </span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه اسود ثنائيه متداخله 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 17" class="product-image" loading="lazy"
-                            src="img2/code 4006 Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 17</h2>
-                        <p class="product-price"><span>Price: </span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه دهبي  3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 18" class="product-image" loading="lazy"
-                            src="img2/code A1 Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 18</h2>
-                        <p class="product-price"><span>Price: </span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلابه كريستال دهبي 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 19" class="product-image" loading="lazy"
-                            src="img2/Gold unknown.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 19</h2>
-                        <p class="product-price"><span>Price: </span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه ثنائيه متداخله بثلاث حلقات 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 20" class="product-image" loading="lazy"
-                            src="img2/Open-ended black ring.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 20</h2>
-                        <p class="product-price"><span>Price: </span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه خاتم اسود بدلايه في المنتصف 3 اضاءه بريموت </p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 21" class="product-image" loading="lazy"
-                            src="img2/small cristal Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 21</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه كريستال دهبي 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 22" class="product-image" loading="lazy"
-                            src="img2/three cup Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 22</h2>
-                        <p class="product-price"><span>Price: </span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه ثلاثيه كوبايه كريستال 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-            <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 23" class="product-image" loading="lazy"
-                            src="img2/three Oval Gold.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 23</h2>
-                        <p class="product-price"><span>Price: </span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه ثلاثيه بيضاوي كريستال 3 اضاءه بريموت</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-             <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 24" class="product-image" loading="lazy"
-                            src="img2/bar lump.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 24</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه بار مطبخ او مكتب بلمبه</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-             <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 25" class="product-image" loading="lazy"
-                            src="img2/Bar tall with lump.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 25</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلايه بلمبه شوكه 3 اضاءه لبار مطبخ او كومودينو اوضه نوم</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-             <div class="col-sm-6 col-lg-4 col-xl-3">
-
-                <!-- بداية Product card: بطاقة منتج: تعرض صورة المنتج واسمه وتفاصيله، ومنها يستطيع العميل معاينة المنتج أو تنفيذ الإجراءات المتاحة له. -->
-                <article class="product-card h-100">
-
-                    <div class="product-image-wrap">
-
-                        <img alt="Product 26" class="product-image" loading="lazy"
-                            src="img2/three for Bar.jpeg" />
-
-
-                    </div>
-
-                    <div class="product-info">
-                        <h2 class="product-name">Product 26</h2>
-                        <p class="product-price"><span>Price:</span> <strong>Contact for price</strong></p>
-
-                        <div class="product-notes">
-                            <h3>Notes</h3>
-                            <p>دلابه ثلاثيه بلمبه لبار مطبخ او مكتب</p>
-
-                        </div>
-
-                    </div>
-
-                </article><!-- نهاية Product card -->
-
-            </div>
-
-        </div>
-
-        <div class="text-center mt-5">
-            <!-- START Button: btn main-btn rounded-pill px-5 --><a class="btn main-btn rounded-pill px-5"
-                href="index.html">الصفحه الرئيسيه</a><!-- END Button: btn main-btn rounded-pill px-5): زر الرجوع إلى الصفحة الرئيسية.) -->
-
-        </div>
-
-    </main>
-
-    <footer class="products-footer text-center py-4">
-        <p class="mb-0">© 2026 Esam Electric. All rights reserved.</p>
-
-    </footer>
-    <script src="js/store-config.js"></script>
-    <script src="js/script.js"></script>
+      </div>
+      <div>
+        <h3 class="mb-4 text-base font-extrabold text-white">روابط سريعة</h3>
+        <ul class="grid gap-2.5">
+          <li><a class="hover:text-brass-light" href="index.html">الرئيسية</a></li>
+          <li><a class="hover:text-brass-light" href="products.html">المنتجات</a></li>
+          <li><a class="hover:text-brass-light" href="index.html#about">من نحن</a></li>
+          <li><a class="hover:text-brass-light" href="index.html#faq">الأسئلة الشائعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 text-base font-extrabold text-white">التصنيفات</h3>
+        <ul class="grid gap-2.5">
+          <li><a class="hover:text-brass-light" href="products.html?cat=دلايات ذهبية">دلايات ذهبية</a></li>
+          <li><a class="hover:text-brass-light" href="products.html?cat=دلايات سوداء">دلايات سوداء</a></li>
+          <li><a class="hover:text-brass-light" href="products.html?cat=كريستال">كريستال</a></li>
+          <li><a class="hover:text-brass-light" href="products.html?cat=بار ومطبخ">بار ومطبخ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 text-base font-extrabold text-white">تواصل معنا</h3>
+        <ul class="grid gap-3">
+          <li class="flex items-center gap-3"><i class="fa-solid fa-phone w-4 text-brass"></i><a class="font-en hover:text-brass-light" data-team-tel="teamMember1WhatsApp" data-tel-text href="#"></a></li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-phone w-4 text-brass"></i><a class="font-en hover:text-brass-light" data-team-tel="teamMember2WhatsApp" data-tel-text href="#"></a></li>
+          <li class="flex items-center gap-3 d-none" data-store-show="address"><i class="fa-solid fa-location-dot w-4 text-brass"></i><span data-store-text="address"></span></li>
+          <li class="flex items-center gap-3 d-none" data-store-show="workingHours"><i class="fa-regular fa-clock w-4 text-brass"></i><span data-store-text="workingHours"></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="container flex flex-col items-center justify-between gap-2 py-5 text-sm sm:flex-row">
+        <p class="m-0">© 2026 <span class="font-en text-white">Esam <span class="text-brass-light">Electric</span></span> — جميع الحقوق محفوظة</p>
+        <p class="m-0">تصميم وتطوير <span class="font-en text-white">Mohamed Esam</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="float-wa fixed bottom-5 left-5 z-[1300] hidden h-14 w-14 animate-ring place-items-center rounded-full bg-wa text-3xl text-white shadow-lift md:grid" data-team-whatsapp="teamMember1WhatsApp" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+  <script src="js/store-config.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/theme.js"></script>
 </body>
-
 </html>
